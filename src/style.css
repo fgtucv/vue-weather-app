@@ -1,1 +1,38 @@
-@import "tailwindcss"
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #092940;
+  --color-muted: #547592;
+  --color-ocean: #1069a9;
+}
+
+body {
+  background: #e6f0f4;
+  color: var(--color-ink);
+}
+
+@layer components {
+  .panel {
+    background: white;
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  h2 {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  @media (min-width: 1024px) {
+    .panel {
+      padding: 28px clamp(20px, 2.8vw, 40px);
+      border-radius: 28px;
+    }
+
+    h2 {
+      font-size: 22px;
+    }
+  }
+}

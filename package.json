@@ -12,6 +12,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@meteocons/svg": "^0.1.0",
     "@tailwindcss/vite": "^4.3.5",
     "gh-pages": "^6.3.0",
     "tailwindcss": "^4.3.5",

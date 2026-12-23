@@ -1,0 +1,44 @@
+{
+  "coord": {
+    "lon": 25.0958,
+    "lat": 48.3107
+  },
+  "weather": [
+    {
+      "id": 803,
+      "main": "Clouds",
+      "description": "broken clouds",
+      "icon": "04d"
+    }
+  ],
+  "base": "stations",
+  "main": {
+    "temp": 281.63,
+    "feels_like": 281.63,
+    "temp_min": 281.63,
+    "temp_max": 281.63,
+    "pressure": 1018,
+    "humidity": 78,
+    "sea_level": 1018,
+    "grnd_level": 957
+  },
+  "visibility": 3564,
+  "wind": {
+    "speed": 0.18,
+    "deg": 61,
+    "gust": 0.75
+  },
+  "clouds": {
+    "all": 78
+  },
+  "dt": 1798029445,
+  "sys": {
+    "country": "UA",
+    "sunrise": 1798006129,
+    "sunset": 1798036093
+  },
+  "timezone": 7200,
+  "id": 704764,
+  "name": "Kosiv",
+  "cod": 200
+}
