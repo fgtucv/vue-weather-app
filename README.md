@@ -1,1 +1,1 @@
-# vue-weather-app
+# Vue 3 + TypeScript + Vite
