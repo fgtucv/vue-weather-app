@@ -1,51 +1,39 @@
 import { defineStore } from "pinia";
-import type { WeatherResponse, ForecastResponse } from "../api/weather/weather.raw";
+import type { WeatherResponse } from "../api/weather/weather.raw";
 import { getCurrentWeatherService } from "../api/weather/weather";
 
-type Weather<T> = {
-    data: T | null,
+interface State {
+    data: WeatherResponse | null,
     status: 'loading' | 'succeeced' | 'failed' | 'idle',
     error: string | null
 }
 
-interface State {
-    current: Weather<WeatherResponse>,
-    forecast: Weather<ForecastResponse>
-}
-
 export const useWeatherStore = defineStore('weather', {
     state: (): State => ({
-        current: {
-            data: null,
-            status: 'idle',
-            error: null,
-        },
-        forecast: {
-            data: null,
-            status: 'idle',
-            error: null,
-        }
+        data: null,
+        status: 'idle',
+        error: null,
     }),
     actions: {
-        async loadWeather (q: string = 'London', units: 'metric' | 'imperial' = 'metric') {
-            this.current.status = 'loading'
+        async loadWeather(q: string = 'London', units: 'metric' | 'imperial' = 'metric') {
+            this.status = 'loading'
 
             try {
                 const weather: WeatherResponse | null = await getCurrentWeatherService(q, units);
 
                 if (!weather) throw new Error("Data not found");
 
-                this.current.status = 'succeeced'
-                this.current.data = weather
+                this.status = 'succeeced'
+                this.data = weather
             } catch (error) {
-                this.current.status = "failed"
-                
+                this.status = "failed"
+
                 if (error instanceof Error) {
-                    this.current.error = error.message
+                    this.error = error.message
                 } else if (typeof error === 'string') {
-                    this.current.error = error
+                    this.error = error
                 } else {
-                    this.current.error = "Нeвідомий тип помилки"
+                    this.error = "Нeвідомий тип помилки"
                 }
             }
         }

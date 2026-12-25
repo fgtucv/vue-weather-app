@@ -4,9 +4,10 @@ import { useWeatherStore } from '../../stores/weather';
 import { computed, watch } from 'vue';
 
 const weatherStore = useWeatherStore();
-const { current } = storeToRefs(weatherStore);
+const { data, status, error } = storeToRefs(weatherStore);
 
 const DIRECTIONS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] as const;
+console.log(data)
 
 const getQuater = (deg: number): string => {
   const index = Math.round((((deg % 360) + 360) % 360) / 45) % 8;
@@ -15,47 +16,43 @@ const getQuater = (deg: number): string => {
 }
 
 const sunsetDate = computed(() => {
-  const ts = current.value.data?.sys.sunset;
+  const ts = data?.value?.sys.sunset;
   return ts ? new Date(ts * 1000) : null
 });
 
 const sunriseDate = computed(() => {
-  const ts = current.value.data?.sys.sunrise;
+  const ts = data?.value?.sys.sunrise;
   return ts ? new Date(ts * 1000) : null
 })
 
-console.log(sunriseDate)
-console.log(sunsetDate)
+// console.log(sunriseDate)
+// console.log(sunsetDate)
 </script>
 
 <template>
-  <section v-if="current.status === 'loading' || current.status === 'idle'">
-    Заваниаження...
-  </section>
-  <section v-else-if="current.status === 'failed'">
-    Помилка: {{ current.error }}
-  </section>
-  <section v-else-if="current.status === 'succeeced' && current.data" aria-label="Показники погоди"
+  <section v-if="status === 'loading' || status === 'idle'">Loading...</section>
+  <section v-else-if="status === 'failed'">Error: {{ error }}</section>
+  <section v-else-if="status === 'succeeced' && data" aria-label="Показники погоди"
     class="panel order-last flex flex-col justify-between lg:order-none lg:pb-5">
     <dl class="grid grid-cols-2 gap-x-4 gap-y-4">
       <div>
-        <dt>Вологість</dt>
-        <dd>{{ current.data?.main.humidity }} %</dd>
+        <dt>Humidity</dt>
+        <dd>{{ data?.main.humidity }} %</dd>
       </div>
       <div>
         <dt>Wind</dt>
         <dd>
-          {{ current.data?.wind.speed }} m/s,
-          {{ getQuater(current.data?.wind.deg || 0) }}
+          {{ data?.wind.speed }} m/s,
+          {{ getQuater(data?.wind.deg || 0) }}
         </dd>
       </div>
       <div>
-        <dt>Тиск</dt>
-        <dd>{{ current.data?.main.pressure }} гПа</dd>
+        <dt>Pressure</dt>
+        <dd>{{ data?.main.pressure }} hPa</dd>
       </div>
       <div>
         <dt>Visibility</dt>
-        <dd>{{ Math.round(current.data.visibility / 1000) }} km</dd>
+        <dd>{{ Math.round(data.visibility / 1000) }} km</dd>
       </div>
       <div class="hidden lg:block">
         <dt>Sunset</dt>
