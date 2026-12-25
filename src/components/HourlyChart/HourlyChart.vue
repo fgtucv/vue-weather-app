@@ -7,14 +7,14 @@ import HourItem from './HourItem/HourItem.vue'
     <h2>Наступні <span class="hidden lg:inline">24 години</span><span class="lg:hidden">години</span></h2>
     <p class="grid flex-1 place-items-center text-muted">Графік</p>
     <ul class="flex justify-between xl:px-1">
-      <HourItem class="flex" hour="15:00" condition="partly" />
-      <HourItem class="flex" hour="18:00" condition="cloud" />
-      <HourItem class="flex" hour="21:00" condition="rain" />
-      <HourItem class="flex" hour="00:00" condition="rain" />
-      <HourItem class="flex" hour="03:00" condition="cloud" />
-      <HourItem class="hidden lg:flex" hour="06:00" condition="cloud" />
-      <HourItem class="hidden lg:flex" hour="09:00" condition="partly" />
-      <HourItem class="hidden lg:flex" hour="12:00" condition="sun" />
+      <HourItem class="flex" hour="15:00" condition="partly-cloudy-day" />
+      <HourItem class="flex" hour="18:00" condition="cloudy" />
+      <HourItem class="flex" hour="21:00" condition="partly-cloudy-night-rain" />
+      <HourItem class="flex" hour="00:00" condition="partly-cloudy-night-rain" />
+      <HourItem class="flex" hour="03:00" condition="cloudy" />
+      <HourItem class="hidden lg:flex" hour="06:00" condition="cloudy" />
+      <HourItem class="hidden lg:flex" hour="09:00" condition="partly-cloudy-day" />
+      <HourItem class="hidden lg:flex" hour="12:00" condition="clear-day" />
     </ul>
   </section>
 </template>

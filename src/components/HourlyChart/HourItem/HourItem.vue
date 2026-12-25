@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { MeteoconName } from '../../../utils/getIconName'
 import WeatherIcon from '../../WeatherIcon.vue'
 
 defineProps<{
   hour: string
-  condition: 'sun' | 'partly' | 'cloud' | 'rain'
+  condition: MeteoconName
 }>()
 </script>
 
