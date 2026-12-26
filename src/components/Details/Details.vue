@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import LoadingPanel from '../LoadingPanel.vue'
+import ErrorPanel from '../ErrorPanel.vue'
+import { useSearchStore } from '../../stores/search'
 import { storeToRefs } from 'pinia';
 import { useWeatherStore } from '../../stores/weather';
 import { computed } from 'vue';
@@ -23,11 +26,13 @@ const sunriseDate = computed(() => {
   const ts = data?.value?.sys.sunrise;
   return ts ? new Date(ts * 1000) : null
 })
+const search = useSearchStore()
 </script>
 
 <template>
-  <section v-if="status === 'loading' || status === 'idle'">Loading...</section>
-  <section v-else-if="status === 'failed'">Error: {{ error }}</section>
+  <LoadingPanel v-if="status === 'loading' || status === 'idle'" label="Показники погоди" class="order-last lg:order-none" />
+  <ErrorPanel v-else-if="status === 'failed'" label="Показники погоди" :error="error" class="order-last lg:order-none"
+    @retry="weatherStore.loadWeather(search.query, search.units)" />
   <section v-else-if="status === 'succeeced' && data" aria-label="Показники погоди"
     class="panel order-last flex flex-col justify-between lg:order-none lg:pb-5">
     <dl class="grid grid-cols-2 gap-x-4 gap-y-4">

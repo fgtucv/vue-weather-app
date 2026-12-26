@@ -1,29 +1,26 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue';
+import LoadingPanel from '../LoadingPanel.vue'
+import ErrorPanel from '../ErrorPanel.vue'
+import { useSearchStore } from '../../stores/search'
+import { computed } from 'vue';
 import WeatherIcon from '../WeatherIcon.vue'
 import { storeToRefs } from 'pinia';
 import { useWeatherStore } from '../../stores/weather.ts';
-import { useSearchStore } from '../../stores/search.ts';
 import { getFormattedDate } from '../../utils/getFormattedDate.ts';
 import { getIconName } from '../../utils/getIconName.ts';
 
 const weatherStore = useWeatherStore();
-const searchStore = useSearchStore();
 
-const { units, query } = storeToRefs(searchStore);
 const { data, status, error } = storeToRefs(weatherStore);
 const iconCode = computed(() => data?.value?.weather.at(-1)?.icon)
 
-watch(
-  [units, query],
-  () => { weatherStore.loadWeather(query.value, units.value) },
-  { immediate: true }
-)
+const search = useSearchStore()
 </script>
 
 <template>
-  <section v-if="status === 'loading' || status === 'idle'">Loading...</section>
-  <section v-else-if="status === 'failed'">Error: {{ error }}</section>
+  <LoadingPanel v-if="status === 'loading' || status === 'idle'" label="Поточна погода" />
+  <ErrorPanel v-else-if="status === 'failed'" label="Поточна погода" :error="error"
+    @retry="weatherStore.loadWeather(search.query, search.units)" />
   <section v-else-if="status === 'succeeced' && data"
     class="relative rounded-[28px] bg-ocean px-6 py-5 text-white lg:px-10 lg:py-7">
     <h2 class="text-2xl lg:text-[28px]">

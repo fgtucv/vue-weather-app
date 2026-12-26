@@ -22,7 +22,7 @@ export const useForecastStore = defineStore("forecast", {
             try {
                 const forecast = await getForecastService(q, units);
 
-                if (!forecast) throw new Error("Data not fuond");
+                if (!forecast?.list?.length) throw new Error("No forecast data");
 
                 this.status = 'succeeced'
                 this.data = forecast

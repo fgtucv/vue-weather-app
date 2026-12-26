@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 import { useSearchStore } from '../../stores/search';
 
 const searchStore = useSearchStore();

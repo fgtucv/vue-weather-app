@@ -1,16 +1,27 @@
 <script setup lang="ts">
+import LoadingPanel from '../LoadingPanel.vue'
+import ErrorPanel from '../ErrorPanel.vue'
+import { useSearchStore } from '../../stores/search'
+import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useForecastStore } from '../../stores/forecast'
+import { getDailyForecast } from '../../utils/getDailyForecast'
 import ForecastDay from './ForecastDay/ForecastDay.vue'
+
+const forecastStore = useForecastStore()
+const { data, status, error } = storeToRefs(forecastStore)
+const days = computed(() => data.value ? getDailyForecast(data.value) : [])
+const search = useSearchStore()
 </script>
 
 <template>
-  <section class="panel">
+  <LoadingPanel v-if="status === 'loading' || status === 'idle'" label="Прогноз на 5 днів" />
+  <ErrorPanel v-else-if="status === 'failed'" label="Прогноз на 5 днів" :error="error"
+    @retry="forecastStore.loadData(search.query, search.units)" />
+  <section v-else-if="data" class="panel">
     <h2>Прогноз на 5 днів</h2>
     <ul class="mt-5 grid gap-3 text-sm sm:text-base lg:mt-7 lg:gap-6">
-      <ForecastDay day="Сьогодні" condition="partly-cloudy-day" :low="9" :high="14" start="30%" width="50%" />
-      <ForecastDay day="Чт, 24" condition="partly-cloudy-day-rain" :low="8" :high="13" start="20%" width="50%" />
-      <ForecastDay day="Пт, 25" condition="cloudy" :low="7" :high="12" start="10%" width="50%" />
-      <ForecastDay day="Сб, 26" condition="clear-day" :low="6" :high="15" start="0%" width="90%" />
-      <ForecastDay day="Нд, 27" condition="partly-cloudy-day" :low="8" :high="16" start="20%" width="80%" />
+      <ForecastDay v-for="day in days" :key="day.day" v-bind="day" />
     </ul>
   </section>
 </template>

@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue';
+import LoadingPanel from '../LoadingPanel.vue'
+import ErrorPanel from '../ErrorPanel.vue'
+import { useSearchStore } from '../../stores/search'
+import { computed } from 'vue';
 import { storeToRefs } from 'pinia';
 import { Line } from 'vue-chartjs';
 import {
@@ -9,23 +12,15 @@ import {
 } from 'chart.js'
 import type { ChartData, ChartOptions } from 'chart.js';
 import { useForecastStore } from '../../stores/forecast.ts';
-import { useSearchStore } from '../../stores/search.ts';
 import { tempLabelsPlugin } from '../../assets/plugins/tempLabelsPlugin.ts';
 import CustomeLabels from './components/CustomeLabels.vue';
 
 ChartJS.register(Title, Tooltip, Legend, LineElement, PointElement, CategoryScale, LinearScale)
 
 const forecastStore = useForecastStore();
-const searchStore = useSearchStore();
 
-const { units, query } = storeToRefs(searchStore)
 const { data, status, error } = storeToRefs(forecastStore);
 
-watch(
-  [units, query],
-  () => { forecastStore.loadData(query.value, units.value) },
-  { immediate: true }
-);
 
 const formetedDataToChart = (): ChartData<'line'> => {
   // const labels: string[] | undefined = data.value?.list?.slice(0, 8)
@@ -70,11 +65,13 @@ const chartOpinions: ChartOptions<'line'> = {
     }
   }
 }
+const search = useSearchStore()
 </script>
 
 <template>
-  <section v-if="status === 'loading' || status === 'idle'">Loading...</section>
-  <section v-else-if="status === 'failed'">Error: {{ error }}</section>
+  <LoadingPanel v-if="status === 'loading' || status === 'idle'" label="Погодинний прогноз" />
+  <ErrorPanel v-else-if="status === 'failed'" label="Погодинний прогноз" :error="error"
+    @retry="forecastStore.loadData(search.query, search.units)" />
   <section v-else-if="status === 'succeeced' && data" class="panel flex min-w-0 flex-col">
     <h2>Forecast for next
       <span class="hidden lg:inline">
