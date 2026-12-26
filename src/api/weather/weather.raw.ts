@@ -1,5 +1,4 @@
 // types/weather.ts
-
 export interface Coord {
   lat: number;
   lon: number;
@@ -101,4 +100,28 @@ export interface ForecastResponse {
   cnt: number;
   list: ForecastItem[];
   city: ForecastCity;
+}
+
+// AirQuality
+
+export interface AirQualityComponents {
+  co: number,
+  no: number,
+  no2: number,
+  o3: number,
+  so2: number,
+  pm2_5: number,
+  pm10: number,
+  nh3: number
+}
+
+export interface AirQualityItem {
+  main: { aqi: 1 | 2 | 3 | 4 | 5 | undefined },
+  components: AirQualityComponents,
+  dt: number,
+}
+
+export interface AirQualityResponse {
+  coord: Coord,
+  list: AirQualityItem[],
 }

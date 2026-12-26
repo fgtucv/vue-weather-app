@@ -7,7 +7,17 @@ import { useWeatherStore } from '../../stores/weather';
 import { computed } from 'vue';
 
 const weatherStore = useWeatherStore();
-const { data, status, error } = storeToRefs(weatherStore);
+const { data, status, error, air, getAirQuality } = storeToRefs(weatherStore);
+
+const airQualityStyles = {
+  Good: { label: 'добра', classes: 'bg-[#def6e9] text-[#007444]' },
+  Fair: { label: 'задовільна', classes: 'bg-lime-100 text-lime-900' },
+  Moderate: { label: 'помірна', classes: 'bg-yellow-100 text-yellow-900' },
+  Poor: { label: 'погана', classes: 'bg-orange-100 text-orange-900' },
+  'Very poor': { label: 'дуже погана', classes: 'bg-red-100 text-red-900' },
+};
+
+const airQuality = computed(() => getAirQuality.value && airQualityStyles[getAirQuality.value]);
 
 const DIRECTIONS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] as const;
 
@@ -43,7 +53,7 @@ const search = useSearchStore()
       <div>
         <dt>Wind</dt>
         <dd>
-          {{ data?.wind.speed }} m/s,
+          {{ data?.wind.speed }} {{ search.units === 'imperial' ? 'mph' : 'm/s' }},
           {{ getQuater(data?.wind.deg || 0) }}
         </dd>
       </div>
@@ -72,8 +82,10 @@ const search = useSearchStore()
         </dd>
       </div>
     </dl>
-    <p class="mt-6 hidden rounded-2xl bg-[#def6e9] px-5 py-4 font-bold text-[#007444] lg:-mx-3 lg:block">
-      Якість повітря: {{ false ? 'добра' : 'не вдалось визначити' }}
+    <p class="mt-6 hidden rounded-2xl px-5 py-4 font-bold lg:-mx-3 lg:block"
+      :class="airQuality?.classes ?? 'bg-slate-100 text-slate-700'">
+      Якість повітря: <span v-if="air.status === 'loading'">завантаження…</span>
+      <span v-else>{{ airQuality?.label ?? 'не вдалося визначити' }}</span>
     </p>
   </section>
 </template>

@@ -6,7 +6,6 @@ const dateLabel = new Intl.DateTimeFormat('uk-UA', {
 })
 
 export function getDailyForecast({ list, city }: ForecastResponse) {
-  // Group by calendar day in the forecast city's local time.
   const groups = new Map<number, ForecastItem[]>()
   for (const item of list) {
     const day = Math.floor((item.dt + city.timezone) / 86400)

@@ -1,5 +1,5 @@
 import { api } from "../axios";
-import type { WeatherResponse, ForecastResponse } from "./weather.raw";
+import type { WeatherResponse, ForecastResponse, AirQualityResponse, Coord } from "./weather.raw";
 
 const appid = import.meta.env.VITE_API_KEY;
 
@@ -21,4 +21,12 @@ export async function getForecastService
     })
 
     return data;
+}
+
+export async function getAirQuality({ lat, lon }: Coord): Promise<AirQualityResponse> {
+    const { data } = await api.get<AirQualityResponse>('/air_pollution', {
+        params: { lat, lon, appid }
+    });
+
+    return data
 }
