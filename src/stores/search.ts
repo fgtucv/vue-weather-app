@@ -5,12 +5,14 @@ type Status = 'searching' | 'idle'
 interface State {
     query: string,
     type: 'id' | 'q' | 'zip',
+    units: 'metric' | 'imperial',
     status: Status,
 }
 
 export const useSearchStore = defineStore('search', {
     state: (): State => ({
-        query: '',
+        units: 'metric',
+        query: 'Kosiv',
         type: 'q',
         status: 'idle'
     }),
@@ -21,6 +23,9 @@ export const useSearchStore = defineStore('search', {
         },
         setStatus(value: Status) {
             this.status = value
+        },
+        setUnits(value: 'metric' | 'imperial') {
+            this.units = value
         }
     }
 });

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, computed } from 'vue';
+import { computed, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { Line } from 'vue-chartjs';
 import {
@@ -9,15 +9,23 @@ import {
 } from 'chart.js'
 import type { ChartData, ChartOptions } from 'chart.js';
 import { useForecastStore } from '../../stores/forecast.ts';
+import { useSearchStore } from '../../stores/search.ts';
 import { tempLabelsPlugin } from '../../assets/plugins/tempLabelsPlugin.ts';
 import CustomeLabels from './components/CustomeLabels.vue';
 
 ChartJS.register(Title, Tooltip, Legend, LineElement, PointElement, CategoryScale, LinearScale)
 
 const forecastStore = useForecastStore();
+const searchStore = useSearchStore();
+
+const { units, query } = storeToRefs(searchStore)
 const { data, status, error } = storeToRefs(forecastStore);
 
-onMounted(() => { forecastStore.loadData('Lviv') });
+watch(
+  [units, query],
+  () => { forecastStore.loadData(query.value, units.value) },
+  { immediate: true }
+);
 
 const formetedDataToChart = (): ChartData<'line'> => {
   // const labels: string[] | undefined = data.value?.list?.slice(0, 8)

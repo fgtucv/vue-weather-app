@@ -1,17 +1,24 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue';
+import { computed, watch } from 'vue';
 import WeatherIcon from '../WeatherIcon.vue'
 import { storeToRefs } from 'pinia';
 import { useWeatherStore } from '../../stores/weather.ts';
+import { useSearchStore } from '../../stores/search.ts';
 import { getFormattedDate } from '../../utils/getFormattedDate.ts';
 import { getIconName } from '../../utils/getIconName.ts';
 
 const weatherStore = useWeatherStore();
+const searchStore = useSearchStore();
 
+const { units, query } = storeToRefs(searchStore);
 const { data, status, error } = storeToRefs(weatherStore);
 const iconCode = computed(() => data?.value?.weather.at(-1)?.icon)
 
-onMounted(() => { weatherStore.loadWeather('Lviv') });
+watch(
+  [units, query],
+  () => { weatherStore.loadWeather(query.value, units.value) },
+  { immediate: true }
+)
 </script>
 
 <template>

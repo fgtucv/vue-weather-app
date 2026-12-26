@@ -14,4 +14,7 @@ export const useSettingsStore = defineStore('settings', {
         places: [],
         theme: 'light',
     }),
+    actions: {
+        setUnits(value: 'metric' | 'imperial') { this.units = value }
+    }
 })
