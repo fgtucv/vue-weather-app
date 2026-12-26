@@ -15,8 +15,9 @@ export const useWeatherStore = defineStore('weather', {
         error: null,
     }),
     actions: {
-        async loadWeather(q: string = 'London', units: 'metric' | 'imperial' = 'metric') {
+        async loadWeather(q: string = 'Kosiv', units: 'metric' | 'imperial' = 'metric') {
             this.status = 'loading'
+            this.error = null
 
             try {
                 const weather: WeatherResponse | null = await getCurrentWeatherService(q, units);
@@ -33,7 +34,7 @@ export const useWeatherStore = defineStore('weather', {
                 } else if (typeof error === 'string') {
                     this.error = error
                 } else {
-                    this.error = "Нeвідомий тип помилки"
+                    this.error = "Unknow error"
                 }
             }
         }

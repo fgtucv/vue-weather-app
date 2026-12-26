@@ -15,10 +15,12 @@
     "@meteocons/svg": "^0.1.0",
     "@tailwindcss/vite": "^4.3.5",
     "axios": "^1.23.0",
+    "chart.js": "^4.6.4",
     "gh-pages": "^6.3.0",
     "pinia": "^4.1.1",
     "tailwindcss": "^4.3.5",
-    "vue": "^3.5.48"
+    "vue": "^3.5.48",
+    "vue-chartjs": "^5.3.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

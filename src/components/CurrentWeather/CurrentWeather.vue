@@ -11,9 +11,7 @@ const weatherStore = useWeatherStore();
 const { data, status, error } = storeToRefs(weatherStore);
 const iconCode = computed(() => data?.value?.weather.at(-1)?.icon)
 
-onMounted(() => {
-  weatherStore.loadWeather('Lviv')
-})
+onMounted(() => { weatherStore.loadWeather('Lviv') });
 </script>
 
 <template>

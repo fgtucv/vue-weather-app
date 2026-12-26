@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
 import { useWeatherStore } from '../../stores/weather';
-import { computed, watch } from 'vue';
+import { computed } from 'vue';
 
 const weatherStore = useWeatherStore();
 const { data, status, error } = storeToRefs(weatherStore);
 
 const DIRECTIONS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] as const;
-console.log(data)
 
 const getQuater = (deg: number): string => {
   const index = Math.round((((deg % 360) + 360) % 360) / 45) % 8;
@@ -24,9 +23,6 @@ const sunriseDate = computed(() => {
   const ts = data?.value?.sys.sunrise;
   return ts ? new Date(ts * 1000) : null
 })
-
-// console.log(sunriseDate)
-// console.log(sunsetDate)
 </script>
 
 <template>
@@ -58,7 +54,7 @@ const sunriseDate = computed(() => {
         <dt>Sunset</dt>
         <dd>
           <time>
-            {{ sunsetDate?.getHours() }} : {{ sunsetDate?.getMinutes() }}
+            {{ sunsetDate?.getHours() }}:{{ sunsetDate?.getMinutes() }}
           </time>
         </dd>
       </div>
@@ -66,7 +62,7 @@ const sunriseDate = computed(() => {
         <dt>Sunrise</dt>
         <dd>
           <time>
-            {{ sunriseDate?.getHours() }} : {{ sunriseDate?.getMinutes() }}
+            {{ sunriseDate?.getHours() }}:{{ sunriseDate?.getMinutes() }}
           </time>
         </dd>
       </div>
